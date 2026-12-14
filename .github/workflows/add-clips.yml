@@ -1,0 +1,35 @@
+name: Add clips and voice preview
+on:
+  push:
+    paths:
+      - .github/workflows/add-clips.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files
+        run: |
+          base=https://filebin.net/tours-6k2m9x
+          for f in voice-preview.mp3 poi-clip.mp4 seo-clip.mp4 nexus-clip.mp4; do
+            curl -L --fail --retry 5 --retry-delay 5 --max-time 300 -H "Range: bytes=0-" -o "$f" "$base/$f"
+          done
+          ls -lh voice-preview.mp3 poi-clip.mp4 seo-clip.mp4 nexus-clip.mp4
+          for f in poi-clip.mp4 seo-clip.mp4 nexus-clip.mp4; do
+            magic=$(dd if="$f" bs=1 skip=4 count=4 2>/dev/null)
+            if [ "$magic" != "ftyp" ]; then echo "$f is not an MP4"; exit 1; fi
+          done
+      - name: Build voice preview
+        run: |
+          ffmpeg -y -i poi-clip.mp4 -i voice-preview.mp3 -c:v copy -c:a aac -shortest voice-preview.mp4
+          ls -lh voice-preview.mp4
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice-preview.mp3 poi-clip.mp4 seo-clip.mp4 nexus-clip.mp4 voice-preview.mp4
+          git diff --cached --quiet || git commit -m "Add clips and voiceover preview"
+          git push

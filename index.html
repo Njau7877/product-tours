@@ -20,7 +20,9 @@
   .brand { display: flex; align-items: center; gap: 12px; }
   .mark { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #081013; }
   .poi .mark { background: #f5c542; }
-  .hcin .mark { background: #5eead4; }
+  .seo .mark { background: #60a5fa; }
+  .nex .mark { background: #a78bfa; }
+  .vp .mark { background: #f472b6; }
   .brand b { display: block; font-size: 16px; letter-spacing: -.01em; }
   .brand span { display: block; color: #93a7b8; font-size: 13px; }
   .meta { color: #93a7b8; font-size: 13px; }
@@ -37,34 +39,32 @@
 <div class="wrap">
   <header>
     <div class="kicker">Silent product tours</div>
-    <h1>POI and HCIN walkthroughs</h1>
-    <p class="sub">Two short, silent tours. Play a video below, or open the direct MP4 file.</p>
+    <h1>POI, SEO and Nexus clips</h1>
+    <p class="sub">Short clips and a voiceover preview. Play a video below, or open the direct MP4 file.</p>
   </header>
   <main class="grid">
     <section class="card poi">
-      <div class="card-head">
-        <div class="brand"><div class="mark">P</div><div><b>POI</b><span>Physical Operations Intelligence</span></div></div>
-        <div class="meta">3:00 · 1280×720 · silent</div>
-      </div>
-      <video controls playsinline preload="metadata">
-        <source src="poi.mp4" type="video/mp4">
-        Your browser cannot play this video.
-      </video>
-      <div class="card-foot"><span>Site operations, visitors, cameras, reports, audit and faces.</span><a class="btn" href="poi.mp4" download>Download MP4</a></div>
+      <div class="card-head"><div class="brand"><div class="mark">P</div><div><b>POI</b><span>Physical Operations Intelligence</span></div></div><div class="meta">silent clip</div></div>
+      <video controls playsinline preload="metadata"><source src="poi-clip.mp4" type="video/mp4">Your browser cannot play this video.</video>
+      <div class="card-foot"><span>Short POI clip.</span><a class="btn" href="poi-clip.mp4" download>Download MP4</a></div>
     </section>
-    <section class="card hcin">
-      <div class="card-head">
-        <div class="brand"><div class="mark">H</div><div><b>HCIN</b><span>Hospital Coverage Intelligence Network</span></div></div>
-        <div class="meta">2:45 · 1280×720 · silent</div>
-      </div>
-      <video controls playsinline preload="metadata">
-        <source src="hcin.mp4" type="video/mp4">
-        Your browser cannot play this video.
-      </video>
-      <div class="card-foot"><span>Policies, coverage answers, cases, decisions, audit and faces.</span><a class="btn" href="hcin.mp4" download>Download MP4</a></div>
+    <section class="card seo">
+      <div class="card-head"><div class="brand"><div class="mark">S</div><div><b>SEO</b><span>SEO Intelligence</span></div></div><div class="meta">silent clip</div></div>
+      <video controls playsinline preload="metadata"><source src="seo-clip.mp4" type="video/mp4">Your browser cannot play this video.</video>
+      <div class="card-foot"><span>Short SEO clip.</span><a class="btn" href="seo-clip.mp4" download>Download MP4</a></div>
+    </section>
+    <section class="card nex">
+      <div class="card-head"><div class="brand"><div class="mark">N</div><div><b>Nexus</b><span>Proxy Infrastructure</span></div></div><div class="meta">silent clip</div></div>
+      <video controls playsinline preload="metadata"><source src="nexus-clip.mp4" type="video/mp4">Your browser cannot play this video.</video>
+      <div class="card-foot"><span>Short Nexus clip.</span><a class="btn" href="nexus-clip.mp4" download>Download MP4</a></div>
+    </section>
+    <section class="card vp">
+      <div class="card-head"><div class="brand"><div class="mark">V</div><div><b>Voice preview</b><span>Computer voice reading your sample</span></div></div><div class="meta">with audio</div></div>
+      <video controls playsinline preload="metadata"><source src="voice-preview.mp4" type="video/mp4">Your browser cannot play this video.</video>
+      <div class="card-foot"><span>Preview of a voiceover. This uses a computer voice, not your real voice. Send your audio file to replace it.</span><a class="btn" href="voice-preview.mp4" download>Download MP4</a></div>
     </section>
   </main>
-  <footer>No voice-over. The videos are silent.</footer>
+  <footer>No voice-over on the clips. The voice preview uses a computer voice.</footer>
 </div>
 </body>
 </html>
