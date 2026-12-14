@@ -13,9 +13,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download videos
         run: |
-          curl -L --fail --retry 5 --retry-delay 5 -A "Mozilla/5.0" -o poi.mp4 "https://filebin.net/tours-6k2m9x/poi-detailed-tour-whatsapp.mp4"
-          curl -L --fail --retry 5 --retry-delay 5 -A "Mozilla/5.0" -o hcin.mp4 "https://filebin.net/tours-6k2m9x/hcin-detailed-tour-whatsapp.mp4"
+          curl -L --fail --retry 5 --retry-delay 5 -A "Mozilla/5.0" -H "Range: bytes=0-" -o poi.mp4 "https://filebin.net/tours-6k2m9x/poi-detailed-tour-whatsapp.mp4"
+          curl -L --fail --retry 5 --retry-delay 5 -A "Mozilla/5.0" -H "Range: bytes=0-" -o hcin.mp4 "https://filebin.net/tours-6k2m9x/hcin-detailed-tour-whatsapp.mp4"
           ls -lh poi.mp4 hcin.mp4
+          for f in poi.mp4 hcin.mp4; do
+            magic=$(dd if="$f" bs=1 skip=4 count=4 2>/dev/null)
+            if [ "$magic" != "ftyp" ]; then echo "$f is not an MP4"; exit 1; fi
+          done
       - name: Commit videos
         run: |
           git config user.name "github-actions[bot]"
