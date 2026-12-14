@@ -1,0 +1,25 @@
+name: Add tour videos
+on:
+  push:
+    paths:
+      - .github/workflows/add-videos.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download videos
+        run: |
+          curl -L --fail --retry 5 --retry-delay 5 -A "Mozilla/5.0" -o poi.mp4 "https://filebin.net/tours-6k2m9x/poi-detailed-tour-whatsapp.mp4"
+          curl -L --fail --retry 5 --retry-delay 5 -A "Mozilla/5.0" -o hcin.mp4 "https://filebin.net/tours-6k2m9x/hcin-detailed-tour-whatsapp.mp4"
+          ls -lh poi.mp4 hcin.mp4
+      - name: Commit videos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poi.mp4 hcin.mp4
+          git diff --cached --quiet || git commit -m "Add silent tour videos"
+          git push
